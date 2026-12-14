@@ -259,12 +259,12 @@ input[type=radio]{accent-color:#292929}
  :root{--mobile-tabs-height:63px;--mobile-safe:env(safe-area-inset-bottom,0px)}
  body{padding-bottom:calc(var(--mobile-tabs-height) + var(--mobile-safe));scroll-padding-bottom:calc(var(--mobile-tabs-height) + var(--mobile-safe) + 0.5rem)}
  .header-actions{visibility:hidden;pointer-events:none}
- .mobile-bottom-nav{position:fixed;z-index:40;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:calc(var(--mobile-tabs-height) + var(--mobile-safe));padding:5px max(4px,env(safe-area-inset-right)) calc(5px + var(--mobile-safe)) max(4px,env(safe-area-inset-left));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px #20202012}
- .mobile-bottom-nav a{min-height:48px;display:grid;align-content:center;justify-items:center;gap:3px;text-align:center;padding:2px 0;font-size:.77rem;line-height:1.2;color:var(--muted)}
- .mobile-bottom-nav a:focus-visible{outline-offset:-3px}
- .mobile-bottom-nav a[aria-current=page]{color:var(--ink);background:#e9e9e5;border-radius:6px;font-weight:700}
+ .mobile-bottom-nav{position:fixed;z-index:40;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:calc(var(--mobile-tabs-height) + var(--mobile-safe));padding:5px max(4px,env(safe-area-inset-right)) calc(5px + var(--mobile-safe)) max(4px,env(safe-area-inset-left));background:#353535;border-top:1px solid #575757;box-shadow:0 -4px 18px #20202035}
+ .mobile-bottom-nav a{min-height:48px;display:grid;align-content:center;justify-items:center;gap:3px;text-align:center;padding:2px 0;font-size:.77rem;line-height:1.2;color:#ededeb}
+ .mobile-bottom-nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
+ .mobile-bottom-nav a[aria-current=page]{color:#fff;background:#555;border-radius:6px;font-weight:700}
  .mobile-tab-icon{display:grid;place-items:center;position:relative}
- .mobile-tab-count{position:absolute;top:-6px;right:-13px;min-width:17px;min-height:16px;display:grid;place-items:center;background:var(--ink);color:white;border-radius:100px;padding:0 3px;font-size:.65rem;font-weight:700}
+ .mobile-tab-count{position:absolute;top:-6px;right:-13px;min-width:17px;min-height:16px;display:grid;place-items:center;background:#f4f4f1;color:#353535;border-radius:100px;padding:0 3px;font-size:.65rem;font-weight:700}
 }
 .header-grid{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.5vw,34px)}
 .home-logo{grid-column:1;grid-row:1}
