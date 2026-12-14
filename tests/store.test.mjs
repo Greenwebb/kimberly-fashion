@@ -46,7 +46,7 @@ test('restored demo history is bounded, sanitised and re-priced',()=>{
  assert.deepEqual(safeOrders({}),[]);
 });
 
-test('app can still work when browser-local storage cannot be read or written',()=>{
+test('storage helpers tolerate unavailable browser-local storage',()=>{
  assert.deepEqual(readLocal('test',safeSaved),[]);
  assert.doesNotThrow(()=>writeLocal('test',['poplin-shirt']));
 });

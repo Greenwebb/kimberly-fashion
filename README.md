@@ -16,6 +16,9 @@ npm run build
 npm run preview
 ```
 
+## Pages
+The main storefront, New In, Clothing, Shoes, Search, each product, Saved, Bag, two checkout steps, confirmation, order history, About and the customer-care pages all have their own URLs. The build writes a separate HTML document to each route, so direct links and reloads work on a static host without a catch-all rewrite.
+
 ## Self-test
 1. Browse New In, Clothing or Shoes. Search for “black slingbacks”, sort or clear the search.
 2. Open an item, check the size guide and open a suggested pairing. Save an item and reload to check it stays saved.
@@ -23,7 +26,7 @@ npm run preview
 4. Open Demo orders in Customer care. Expand the browser-local receipt; clear the test history when done.
 
 ## Vercel
-Use a Git-linked Vite project, install with `npm ci` and publish `dist`. The checked-in Vercel build runs tests before the bundle. Keep **All Deployments** authentication on for the private demo; robots directives do not protect access. No environment variables are required.
+If deploying, use a Git-linked Vite project, install with `npm ci` and publish `dist`. The checked-in Vercel build runs tests before the bundle. Keep **All Deployments** authentication on for the private demo; robots directives do not protect access. No environment variables are required.
 
 ## Before launch
 All products, prices and generated photos are illustrative; replace them with actual stock and supplier measurements. Confirm the official support channel, seller identity, fees, pickup hours and returns process. This demo has no order submission, live inventory, payment, login, or personal-data fields. The bag, saved items and five most recent demo receipts stay in the current browser.
