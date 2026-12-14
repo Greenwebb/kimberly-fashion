@@ -20,7 +20,7 @@ npm start
 ## Routes and catalogue
 - `/store` loads the catalogue from `public/data/catalog.json` at runtime. New In, Clothing and Shoes are views of the same catalogue, for example `/store?collection=shoes`.
 - `/store/:slug` displays any valid catalogue item using one product template. Add a record and image to the catalogue instead of writing a new page. `/store?item=:slug` also works on static hosts without a rewrite. Old product and collection URLs are still accepted by the app.
-- Home, search, saved items, bag, both checkout steps, confirmation, demo orders, About, care, size guide, delivery, returns and contact remain separate routes. On phones use Home, Store, Search, Saved and Bag in the bottom navigation.
+- Home, search, saved items, bag, both checkout steps, confirmation, demo orders, About, care, size guide, delivery, returns and contact remain separate routes. Search is at the top right on desktop and phones. On phones use Home, Store, Saved and Bag in the bottom navigation.
 - The build emits convenience shells for fixed routes, never one file per product. The included Node server supports direct dynamic URLs and refreshing them. A static host should use an HTML history fallback to `index.html` for clean product URLs; no change is needed for the query-based product URL.
 
 ## Demo and launch

@@ -40,7 +40,7 @@ function SiteHeader({selected,saved,count}){
  <details className="mobile-menu site-mobile-menu"><summary className="icon-btn" aria-label="Browse pages"><Icon name="menu"/></summary><nav aria-label="Mobile navigation">{primaryLinks}</nav></details>
  <nav className="main-nav" aria-label="Main navigation">{primaryLinks}</nav>
  <a href="/" className="home-logo" aria-label="Kimberly Fashion home"><Logo/></a>
- <div className="header-actions"><a className="icon-btn" aria-label="Search" href="/search/"><Icon name="search"/></a><a className="icon-btn save-btn" aria-label={'Saved items, '+saved} href="/saved/"><Icon name="heart" cls={'h-5 w-5 '+(saved?'heart-filled':'')}/></a><a className="icon-btn bag-btn" aria-label={'Open shopping bag, '+count+' items'} href="/bag/"><Icon name="bag"/><span>{count}</span></a></div>
+ <div className="header-actions"><a className="icon-btn save-btn" aria-label={'Saved items, '+saved} href="/saved/"><Icon name="heart" cls={'h-5 w-5 '+(saved?'heart-filled':'')}/></a><a className="icon-btn bag-btn" aria-label={'Open shopping bag, '+count+' items'} href="/bag/"><Icon name="bag"/><span>{count}</span></a><a className="icon-btn header-search" aria-label="Search" aria-current={selected==='/search/'?'page':undefined} href="/search/"><Icon name="search"/></a></div>
  </div></header></>;
 }
 function Footer(){
@@ -87,9 +87,9 @@ function MobileNav({route,count}){
  const path=route.path.endsWith('/')?route.path:route.path+'/';
  const active=path==='/'?'home':
   route.product||route.collection||path==='/store/'?'store':
-  path==='/search/'?'search':path==='/saved/'?'heart':
+  path==='/saved/'?'heart':
   path==='/bag/'||path.startsWith('/checkout/')||path==='/order-confirmation/'?'bag':null;
- const links=[['home','Home','/'],['store','Store',storePath],['search','Search','/search/'],['heart','Saved','/saved/'],['bag','Bag','/bag/']];
+ const links=[['home','Home','/'],['store','Store',storePath],['heart','Saved','/saved/'],['bag','Bag','/bag/']];
  return <nav className="mobile-bottom-nav" aria-label="Mobile shop tabs">{links.map(([icon,label,href])=><a href={href} key={icon} aria-current={icon===active?'page':undefined} aria-label={icon==='bag'&&count?label+', '+count+' '+(count===1?'item':'items'):undefined}>
  <span className="mobile-tab-icon"><Icon name={icon} cls="h-5 w-5"/>{icon==='bag'&&count>0&&<span className="mobile-tab-count" aria-hidden="true">{count>99?'99+':count}</span>}</span><span>{label}</span>
  </a>)}</nav>;
