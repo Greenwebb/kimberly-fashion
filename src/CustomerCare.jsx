@@ -1,5 +1,5 @@
 import React from 'react';
-import { carePages } from './routes.js';
+import { carePages, collectionPath } from './routes.js';
 import { Icon, media, PageTitle } from './ui.jsx';
 
 export function SizeGuide(){
@@ -30,5 +30,5 @@ export function Care({route}) {
 export function About(){
  return <section className="wrap store-page"><PageTitle title="About Kimberly" label="The Lusaka Edit"/>
  <div className="about-grid"><img src={media('hero.webp')} alt="Model in charcoal tailoring in a bright architectural courtyard" width="1440" height="960"/>
- <div><h2 className="display">Well dressed.<br/>Still yourself.</h2><p>Kimberly Fashion brings clothing and shoes together so it’s easier to find a whole look. We’re starting in Lusaka with pieces you can dress up, dress down and wear on repeat.</p><a className="btn btn-solid" href="/new-in/">See what’s new</a></div></div></section>;
+ <div><h2 className="display">Well dressed.<br/>Still yourself.</h2><p>Kimberly Fashion brings clothing and shoes together so it’s easier to find a whole look. We’re starting in Lusaka with pieces you can dress up, dress down and wear on repeat.</p><a className="btn btn-solid" href={collectionPath('new')}>See what’s new</a></div></div></section>;
 }

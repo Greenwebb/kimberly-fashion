@@ -1,6 +1,9 @@
 import React from 'react';
 
 const paths={
+ home:<><path d="m3.5 11 8.5-7 8.5 7"/><path d="M5.5 10v10h13V10M10 20v-6h4v6"/></>,
+ store:<><path d="M4 9l1.4-5h13.2L20 9v2a2.7 2.7 0 0 1-4 2.2 2.8 2.8 0 0 1-4 0 2.8 2.8 0 0 1-4 0A2.7 2.7 0 0 1 4 11V9Z"/><path d="M5.5 13.5V20h13v-6.5M10 20v-4h4v4M4 9h16"/></>,
+
  search:<><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4 4"/></>,
  bag:<><path d="M5 8h14l1.2 12H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></>,
  heart:<path d="M20.8 8.8c0 4.6-8.8 9.4-8.8 9.4s-8.8-4.8-8.8-9.4a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/>,
@@ -22,6 +25,6 @@ export function ProductImage({product,lazy=true}){
 export function PageTitle({title,label='Kimberly Fashion',description}){
  return <div className="page-heading"><span className="eyebrow kicker">{label}</span><h1 className="display">{title}</h1>{description&&<p>{description}</p>}</div>;
 }
-export function Empty({children,href='/shop/',action='Browse the collection'}){
+export function Empty({children,href='/store',action='Browse the collection'}){
  return <div className="empty"><p>{children}</p><a className="btn btn-outline mt-4" href={href}>{action}</a></div>;
 }

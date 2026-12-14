@@ -1,7 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {loadCatalog} from '../src/catalog.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { findProducts } from '../src/catalog.js';
 import { makeDemoOrder, safeOrders, safeSaved, productFromHash, productHash, relatedProducts, readLocal, writeLocal } from '../src/store.js';
+
+const demo=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
+loadCatalog(demo);
+
 
 const bag=[{id:'point-slingback',size:'39',qty:2},{id:'column-blazer',size:'M',qty:1}];
 const id='DEMO-ABC01234';

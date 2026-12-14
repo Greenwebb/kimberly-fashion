@@ -1,34 +1,37 @@
 # Kimberly Fashion
-A private, responsive storefront preview for a Lusaka women's clothing and shoe boutique, built with React, Vite and Tailwind CSS.
+A React, Vite and Tailwind storefront for a Lusaka women's clothing and shoe boutique. The current catalogue and checkout are a demo.
 
 ## Run locally
-Use Node.js 20.19+ or 22.12+.
+Node.js 20.19+ or 22.12+.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-For release checks:
+Build and run the production output locally:
+
 ```sh
 npm test
 npm run build
-npm run preview
+npm start
 ```
 
-## Pages
-The main storefront, New In, Clothing, Shoes, Search, each product, Saved, Bag, two checkout steps, confirmation, order history, About and the customer-care pages all have their own URLs. The build writes a separate HTML document to each route, so direct links and reloads work on a static host without a catch-all rewrite.
+## Routes and catalogue
+- `/store` loads the catalogue from `public/data/catalog.json` at runtime. New In, Clothing and Shoes are views of the same catalogue, for example `/store?collection=shoes`.
+- `/store/:slug` displays any valid catalogue item using one product template. Add a record and image to the catalogue instead of writing a new page. `/store?item=:slug` also works on static hosts without a rewrite. Old product and collection URLs are still accepted by the app.
+- Home, search, saved items, bag, both checkout steps, confirmation, demo orders, About, care, size guide, delivery, returns and contact remain separate routes. On phones use Home, Store, Search, Saved and Bag in the bottom navigation.
+- The build emits convenience shells for fixed routes, never one file per product. The included Node server supports direct dynamic URLs and refreshing them. A static host should use an HTML history fallback to `index.html` for clean product URLs; no change is needed for the query-based product URL.
 
-## Self-test
-1. Browse New In, Clothing or Shoes. Search for “black slingbacks”, sort or clear the search.
-2. Open an item, check the size guide and open a suggested pairing. Save an item and reload to check it stays saved.
-3. Pick a size and change the bag quantity. Try Lusaka delivery or pickup, review the subtotal, and complete a **demo** order.
-4. Open Demo orders in Customer care. Expand the browser-local receipt; clear the test history when done.
+## Demo and launch
+Photos, inventory, prices and measurements are sample data. Checkout sends no orders, personal data or payments. The bag, saved items and last five demo receipts are stored in the current browser. Confirm real stock, seller contact, sizing, fulfilment and returns before selling. If hosting this private demo, require sign-in; noindex doesn't provide access control. Do not put private catalogue or customer data in this public repository.
 
-## Vercel
-If deploying, use a Git-linked Vite project, install with `npm ci` and publish `dist`. The checked-in Vercel build runs tests before the bundle. Keep **All Deployments** authentication on for the private demo; robots directives do not protect access. No environment variables are required.
+The SVG wordmark uses the Soft Signature design. DM Sans and Cormorant Garamond are distributed with their Open Font Licenses in `public/media/`.
 
-## Before launch
-All products, prices and generated photos are illustrative; replace them with actual stock and supplier measurements. Confirm the official support channel, seller identity, fees, pickup hours and returns process. This demo has no order submission, live inventory, payment, login, or personal-data fields. The bag, saved items and five most recent demo receipts stay in the current browser.
+## Mobile money and tracking
+The default is demo mode. The server supports the [Flutterwave Zambia mobile-money charge](https://developer.flutterwave.com/api/charge/zambia-mobile-money) in **sandbox only**. It keeps all provider credentials on the server; there is no card option or card-data form.
 
-Product and editorial photos are illustrative, not inventory. The Kimberly SVG uses the Soft Signature design. DM Sans and Cormorant Garamond assets have Open Font Licenses in `public/media/`.
+1. Set `FLW_TEST_SECRET_KEY` on the server using your Flutterwave **test** key. Live keys are rejected. Never paste keys into chat, expose them as `VITE_*`, or commit them.
+2. Run `npm run build` followed by `npm start`. The payment API runs on the Node server; a static-only host and the Vite development server keep the safe demo path. Use official sandbox test details, not a customer’s real information.
+3. If registering a sandbox webhook, set a matching `FLW_WEBHOOK_SECRET` and point Flutterwave at the server’s HTTPS `/api/mobile-money/webhook` URL. Track Order can also recheck a pending order manually. Store records on a private persistent volume via `STORE_DATA_DIR` (default: `.kimberly-orders/`); these test records are not a production order system.
+4. The API computes the amount from the catalogue, only initiates ZMW mobile-money requests, and checks status, amount, currency, method and unique reference with Flutterwave before marking the test paid. The store does not dispatch orders. Real stock, order fulfilment, merchant account and a live-payment release are separate steps.

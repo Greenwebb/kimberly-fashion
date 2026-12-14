@@ -1,20 +1,37 @@
-export const products = [
- {id:'column-blazer', name:'The Column Blazer', type:'Clothing', style:'Tailoring', price:1190, colour:'Charcoal', swatch:'#333333', sizes:['XS','S','M','L','XL'], image:'blazer.webp', alt:'Charcoal tailored blazer over a white top', description:'A clean, single-breasted blazer with a relaxed shoulder. Layer it over a simple tee for the day or satin for dinner.'},
- {id:'after-dark-midi', name:'The After Dark Midi', type:'Clothing', style:'Dresses', price:980, colour:'Graphite', swatch:'#454545', sizes:['XS','S','M','L'], image:'dress.webp', alt:'Graphite sleeveless satin midi dress', description:'An understated satin midi that makes a complete look with minimal styling. Try it with a simple slingback.'},
- {id:'point-slingback', name:'The Point Slingback', type:'Shoes', style:'Heels', price:790, colour:'Black', swatch:'#1f1f1f', sizes:['36','37','38','39','40','41'], image:'heels.webp', alt:'Black pointed-toe slingback shoes', description:'A sharp pointed toe and a simple slingback strap. An easy finishing touch for tailored trousers or an evening dress.'},
- {id:'wide-leg-trouser', name:'The Wide Leg Trouser', type:'Clothing', style:'Tailoring', price:810, colour:'Pearl Grey', swatch:'#a6a6a6', sizes:['XS','S','M','L','XL'], image:'trousers.webp', alt:'Pearl grey high-waisted wide-leg trousers', description:'A high waist and a generous straight drape. Wear it with a crisp shirt, a fitted top or the Column Blazer.'},
- {id:'court-sneaker', name:'The Court Sneaker', type:'Shoes', style:'Sneakers', price:850, colour:'White', swatch:'#fff', sizes:['36','37','38','39','40','41'], image:'sneakers.webp', alt:'White low-top lace-up sneakers', description:'A clean low-top that softens a tailored look and works just as well with denim.'},
- {id:'poplin-shirt', name:'The Poplin Shirt', type:'Clothing', style:'Shirts', price:640, colour:'White', swatch:'#fff', sizes:['XS','S','M','L','XL'], image:'shirt.webp', alt:'White poplin shirt with a crisp collar', description:'A relaxed white shirt with a crisp collar. Tuck it in for a sharper silhouette or wear it loose over trousers.'},
-];
-const newEditIds = ['column-blazer','after-dark-midi','point-slingback'];
-const byId = new Map(products.map(p => [p.id,p]));
-export const getProduct = id => byId.get(id);
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const label = (value,max=100) => typeof value==='string' && value.trim().length>0 && value.length<=max;
+let byId=new Map();
+export let products=Object.freeze([]);
+
+export function loadCatalog(payload){
+ if(payload?.currency!=='ZMW'||!Array.isArray(payload.products))throw new Error('Invalid catalogue format');
+ const ids=new Set();
+ const next=payload.products.map(row=>{
+  if(!row||!label(row.id,80)||!slug.test(row.id)||ids.has(row.id)||!label(row.name)||!['Clothing','Shoes'].includes(row.type)||
+     !label(row.style)||!Number.isSafeInteger(row.price)||row.price<0||row.price>1e7||!label(row.colour)||
+     typeof row.swatch!=='string'||!/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(row.swatch)||
+     !Array.isArray(row.sizes)||!row.sizes.length||!row.sizes.every(v=>label(v,12))||
+     typeof row.image!=='string'||!(/^[A-Za-z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(row.image))||
+     !label(row.alt,200)||!label(row.description,1500))throw new Error('Invalid product record');
+  ids.add(row.id);
+  return Object.freeze({
+   id:row.id,name:row.name,type:row.type,style:row.style,price:row.price,colour:row.colour,swatch:row.swatch,
+   sizes:Object.freeze([...new Set(row.sizes)]),image:row.image,alt:row.alt,description:row.description,newIn:row.newIn===true,
+   fitNote:label(row.fitNote,500)?row.fitNote:'',
+   relatedIds:Object.freeze(Array.isArray(row.relatedIds)?[...new Set(row.relatedIds.filter(x=>label(x,80)&&slug.test(x)&&x!==row.id))].slice(0,4):[]),
+  });
+ });
+ products=Object.freeze(next);
+ byId=new Map(products.map(p=>[p.id,p]));
+ return products;
+}
+export const getProduct=id=>byId.get(id);
 export const money = n => 'K' + new Intl.NumberFormat('en-ZM',{maximumFractionDigits:0}).format(n);
 export function findProducts(category='All', query='', sort='featured'){
  const aliases={slingbacks:'slingback',blazers:'blazer',shirts:'shirt',sneaker:'sneaker',dresses:'dress',grey:'gray'};
  const normalize=text=>text.toLowerCase().replaceAll('grey','gray');
  const words=normalize(query).trim().split(/\s+/).filter(Boolean).map(w=>aliases[w]??w);
- const list=products.filter(p => (category==='All'||(category==='New In'&&newEditIds.includes(p.id))||p.type===category)&&words.every(w=>normalize([p.name,p.type,p.style,p.colour,p.description].join(' ')).includes(w)));
+ const list=products.filter(p => (category==='All'||(category==='New In'&&p.newIn)||p.type===category)&&words.every(w=>normalize([p.name,p.type,p.style,p.colour,p.description].join(' ')).includes(w)));
  if(sort==='price-up') list.sort((a,b)=>a.price-b.price);
  if(sort==='price-down') list.sort((a,b)=>b.price-a.price);
  return list;
